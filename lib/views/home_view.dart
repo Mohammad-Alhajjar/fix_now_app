@@ -6,14 +6,6 @@ import 'details_view.dart';
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
 
-  void _openDetails(BuildContext context, int serviceIndex) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => DetailsView(serviceIndex: serviceIndex),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -60,7 +52,13 @@ class HomeView extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     FilledButton(
-                      onPressed: () => _openDetails(context, 0),
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (context) => const DetailsView(),
+                          ),
+                        );
+                      },
                       style: FilledButton.styleFrom(
                         backgroundColor: const Color(0xff006065),
                         foregroundColor: Colors.white,
@@ -80,7 +78,7 @@ class HomeView extends StatelessWidget {
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 16),
-            const SizedBox(
+            SizedBox(
               height: 85,
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -88,13 +86,118 @@ class HomeView extends StatelessWidget {
                   spacing: 32,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _Category(icon: Icons.plumbing, label: 'Plumbing'),
-                    _Category(
-                      icon: Icons.electrical_services,
-                      label: 'Electrical',
+                    Column(
+                      spacing: 8,
+                      children: [
+                        Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            color: Color(0xffF3F4F3),
+                            border: Border.fromBorderSide(
+                              BorderSide(color: Color(0xffBDC9C9)),
+                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
+                          ),
+                          child: Icon(
+                            Icons.plumbing,
+                            size: 20,
+                            color: Color(0xff006065),
+                          ),
+                        ),
+                        Text(
+                          'Plumbing',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
-                    _Category(icon: Icons.ac_unit_rounded, label: 'AC Repair'),
-                    _Category(icon: Icons.cleaning_services, label: 'Cleaning'),
+                    Column(
+                      spacing: 8,
+                      children: [
+                        Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            color: Color(0xffF3F4F3),
+                            border: Border.fromBorderSide(
+                              BorderSide(color: Color(0xffBDC9C9)),
+                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
+                          ),
+                          child: Icon(
+                            Icons.electrical_services,
+                            size: 20,
+                            color: Color(0xff006065),
+                          ),
+                        ),
+                        Text(
+                          'Electrical',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      spacing: 8,
+                      children: [
+                        Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            color: Color(0xffF3F4F3),
+                            border: Border.fromBorderSide(
+                              BorderSide(color: Color(0xffBDC9C9)),
+                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
+                          ),
+                          child: Icon(
+                            Icons.ac_unit_rounded,
+                            size: 20,
+                            color: Color(0xff006065),
+                          ),
+                        ),
+                        Text(
+                          'AC Repair',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      spacing: 8,
+                      children: [
+                        Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            color: Color(0xffF3F4F3),
+                            border: Border.fromBorderSide(
+                              BorderSide(color: Color(0xffBDC9C9)),
+                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
+                          ),
+                          child: Icon(
+                            Icons.cleaning_services,
+                            size: 20,
+                            color: Color(0xff006065),
+                          ),
+                        ),
+                        Text(
+                          'Cleaning',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -114,7 +217,13 @@ class HomeView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     GestureDetector(
-                      onTap: () => _openDetails(context, 0),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (context) => const DetailsView(),
+                          ),
+                        );
+                      },
                       child: const CardHomeWidget(
                         icon: Icons.plumbing,
                         title: 'Emergency Plumbing',
@@ -122,23 +231,17 @@ class HomeView extends StatelessWidget {
                         price: '\$50/hr',
                       ),
                     ),
-                    GestureDetector(
-                      onTap: () => _openDetails(context, 1),
-                      child: const CardHomeWidget(
-                        icon: Icons.ac_unit_rounded,
-                        title: 'AC Maintenance',
-                        rating: '4.8 (87+)',
-                        price: '\$75/hr',
-                      ),
+                    const CardHomeWidget(
+                      icon: Icons.ac_unit_rounded,
+                      title: 'AC Maintenance',
+                      rating: '4.8 (87+)',
+                      price: '\$75/hr',
                     ),
-                    GestureDetector(
-                      onTap: () => _openDetails(context, 2),
-                      child: const CardHomeWidget(
-                        icon: Icons.cleaning_services,
-                        title: 'Deep Cleaning',
-                        rating: '4.7 (64+)',
-                        price: '\$65/hr',
-                      ),
+                    const CardHomeWidget(
+                      icon: Icons.cleaning_services,
+                      title: 'Deep Cleaning',
+                      rating: '4.7 (64+)',
+                      price: '\$65/hr',
                     ),
                   ],
                 ),
@@ -147,36 +250,6 @@ class HomeView extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _Category extends StatelessWidget {
-  const _Category({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      spacing: 8,
-      children: [
-        Container(
-          width: 56,
-          height: 56,
-          decoration: BoxDecoration(
-            color: const Color(0xffF3F4F3),
-            border: Border.all(color: const Color(0xffBDC9C9)),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(icon, size: 20, color: const Color(0xff006065)),
-        ),
-        Text(
-          label,
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-        ),
-      ],
     );
   }
 }

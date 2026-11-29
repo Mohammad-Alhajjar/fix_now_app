@@ -125,7 +125,9 @@ class ProfileView extends StatelessWidget {
             TextButton.icon(
               onPressed: () {
                 Navigator.of(context).pushReplacement(
-                  MaterialPageRoute<void>(builder: (_) => const LoginView()),
+                  MaterialPageRoute<void>(
+                    builder: (context) => const LoginView(),
+                  ),
                 );
               },
               style: TextButton.styleFrom(

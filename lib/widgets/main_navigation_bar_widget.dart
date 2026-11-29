@@ -8,11 +8,11 @@ class MainNavigationBarWidget extends StatefulWidget {
 
   @override
   State<MainNavigationBarWidget> createState() =>
-      _MainNavigationBarWidgetState();
+      MainNavigationBarWidgetState();
 }
 
-class _MainNavigationBarWidgetState extends State<MainNavigationBarWidget> {
-  int _selectedIndex = 0;
+class MainNavigationBarWidgetState extends State<MainNavigationBarWidget> {
+  int selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -20,11 +20,11 @@ class _MainNavigationBarWidgetState extends State<MainNavigationBarWidget> {
       backgroundColor: const Color(0xffF9F9F8),
       appBar: AppBar(
         backgroundColor: const Color(0xffF9F9F8),
-        centerTitle: _selectedIndex == 1,
-        leading: _selectedIndex == 0
+        centerTitle: selectedIndex == 1,
+        leading: selectedIndex == 0
             ? const Icon(Icons.person, size: 30, color: Color(0xff006065))
             : null,
-        title: _selectedIndex == 0
+        title: selectedIndex == 0
             ? const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -49,13 +49,12 @@ class _MainNavigationBarWidgetState extends State<MainNavigationBarWidget> {
                 ),
               ),
       ),
-      body: _selectedIndex == 0 ? const HomeView() : const ProfileView(),
+      body: selectedIndex == 0 ? const HomeView() : const ProfileView(),
       bottomNavigationBar: NavigationBar(
         backgroundColor: const Color(0xffF9F9F8),
         indicatorColor: Colors.transparent,
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) =>
-            setState(() => _selectedIndex = index),
+        selectedIndex: selectedIndex,
+        onDestinationSelected: (index) => setState(() => selectedIndex = index),
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),

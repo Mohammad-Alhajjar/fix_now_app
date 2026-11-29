@@ -6,11 +6,11 @@ class LoginView extends StatefulWidget {
   const LoginView({super.key});
 
   @override
-  State<LoginView> createState() => _LoginViewState();
+  State<LoginView> createState() => LoginViewState();
 }
 
-class _LoginViewState extends State<LoginView> {
-  bool _hidePassword = true;
+class LoginViewState extends State<LoginView> {
+  bool hidePassword = true;
 
   @override
   Widget build(BuildContext context) {
@@ -60,19 +60,19 @@ class _LoginViewState extends State<LoginView> {
                   const Text('Password'),
                   const SizedBox(height: 8),
                   TextField(
-                    obscureText: _hidePassword,
+                    obscureText: hidePassword,
                     decoration: InputDecoration(
                       hintText: '••••••••',
                       prefixIcon: const Icon(Icons.lock_outline),
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
                         onPressed: () =>
-                            setState(() => _hidePassword = !_hidePassword),
-                        tooltip: _hidePassword
+                            setState(() => hidePassword = !hidePassword),
+                        tooltip: hidePassword
                             ? 'Show password'
                             : 'Hide password',
                         icon: Icon(
-                          _hidePassword
+                          hidePassword
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined,
                         ),
@@ -92,7 +92,8 @@ class _LoginViewState extends State<LoginView> {
                       onPressed: () {
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute<void>(
-                            builder: (_) => const MainNavigationBarWidget(),
+                            builder: (context) =>
+                                const MainNavigationBarWidget(),
                           ),
                         );
                       },

@@ -7,27 +7,17 @@ class OnbordingView extends StatefulWidget {
   const OnbordingView({super.key});
 
   @override
-  State<OnbordingView> createState() => _OnbordingViewState();
+  State<OnbordingView> createState() => OnbordingViewState();
 }
 
-class _OnbordingViewState extends State<OnbordingView> {
-  final _controller = PageController();
-  int _pageIndex = 0;
+class OnbordingViewState extends State<OnbordingView> {
+  final pageController = PageController();
+  int pageIndex = 0;
 
   @override
   void dispose() {
-    _controller.dispose();
+    pageController.dispose();
     super.dispose();
-  }
-
-  void _next() {
-    if (_pageIndex < 2) {
-      _controller.jumpToPage(_pageIndex + 1);
-      return;
-    }
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(builder: (_) => const LoginView()),
-    );
   }
 
   @override
@@ -46,9 +36,9 @@ class _OnbordingViewState extends State<OnbordingView> {
                 children: [
                   Expanded(
                     child: PageView(
-                      controller: _controller,
+                      controller: pageController,
                       onPageChanged: (index) =>
-                          setState(() => _pageIndex = index),
+                          setState(() => pageIndex = index),
                       children: const [
                         OnbordingWidget(
                           title: 'Book When It Suits You',
@@ -79,7 +69,7 @@ class _OnbordingViewState extends State<OnbordingView> {
                         Icon(
                           Icons.circle,
                           size: 8,
-                          color: index == _pageIndex
+                          color: index == pageIndex
                               ? const Color(0xff006065)
                               : const Color(0xffBDC9C9),
                         ),
@@ -89,7 +79,17 @@ class _OnbordingViewState extends State<OnbordingView> {
                   SizedBox(
                     height: 48,
                     child: FilledButton(
-                      onPressed: _next,
+                      onPressed: () {
+                        if (pageIndex < 2) {
+                          pageController.jumpToPage(pageIndex + 1);
+                          return;
+                        }
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute<void>(
+                            builder: (context) => const LoginView(),
+                          ),
+                        );
+                      },
                       style: FilledButton.styleFrom(
                         backgroundColor: const Color(0xff006065),
                         foregroundColor: Colors.white,
@@ -97,7 +97,7 @@ class _OnbordingViewState extends State<OnbordingView> {
                           borderRadius: BorderRadius.all(Radius.circular(4)),
                         ),
                       ),
-                      child: Text(_pageIndex == 2 ? 'GET STARTED' : 'NEXT'),
+                      child: Text(pageIndex == 2 ? 'GET STARTED' : 'NEXT'),
                     ),
                   ),
                 ],
